@@ -34,7 +34,7 @@ _"Keine Ahnung - hat Claude so gemacht."_
 ist nicht akzeptabel und ein Alarmsignal für einsetzenden Kontrollverlust. Es wäre aber eine Schande, das enorme Allgemeinwissen der KI über Programmiersprachen, Paradigmen und Designpatterns nicht in allen Arbeitsphasen zu nutzen: von der Konzeption über die Dokumentation bis zur Durchsetzung.
 
 .Die drei Säulen der KI-gestützten Architekturarbeit
-image::artikel-it-spektrum-2-27-01.png[Architektur mit KI, 600]
+image::artikel-it-spektrum-2-27-01.png[Architektur mit KI, 500]
 
 Die KI hilft enorm dabei, diese drei Säulen der Architekturarbeit stabil zu errichten. Sie ist darauf auch noch stärker angewiesen als Menschen, und sie ist außerdem ein guter Aufpasser, dass die Säulen dauerhaft eine schlüssige Kombination bilden. Statt eines leider oft beobachteten schleichenden Verfalls (klassisch: eine Doku, die längst nicht mehr zur Implementierung passt) lässt sich nun eine wechselseitig verstärkende Wirkung erzielen. Mal eben eine Kleinigkeit im Code aufgeräumt, und schon meldet ein Agent:
 
@@ -93,7 +93,7 @@ Das Open-Source-Spezifikationswerkzeug Specman [SMN] zeigt, wie es künftig alte
 
 ### Code als Doku
 
-Genau wie bei menschlichen Entwicklern vermitteln nicht immer Dokumente allein ein Konzept. Oft sagt Code mehr als tausend Worte, und die sog. _Next-Token-Prediction_ von LLMs kann damit erst recht viel anfangen. Agenten können Architekturwissen aus Bestandscode, Tests, Konfiguration und Build-Skripten ableiten, also das _Wie_, während die Dokumentation das _Warum_ liefert. Allerdings orientieren sie sich dabei bereitwillig auch an schlechten Vorbildern im Bestand, die es sukzessive auszumerzen gilt (siehe dazu das Kapitel "Durchsetzen der Architektur"). Als Gegengewicht haben sich zusätzlich isolierte "Referenzimplementierungen" mit zwei Eigenschaften bewährt:
+Genau wie bei menschlichen Entwicklern vermitteln nicht immer Dokumente allein ein Konzept. Oft sagt Code mehr als tausend Worte, und die sog. _Next-Token-Prediction_ von LLMs kann damit erst recht viel anfangen. Agenten können Architekturwissen aus Bestandscode, Tests, Konfiguration und Build-Skripten ableiten, also das _Wie_, während die Dokumentation das _Warum_ liefert. Allerdings orientieren sie sich dabei bereitwillig auch an schlechten Vorbildern im Bestand, die es sukzessive zu bereinigen gilt (siehe dazu das Kapitel "Durchsetzen der Architektur"). Als Gegengewicht haben sich zusätzlich isolierte "Referenzimplementierungen" mit zwei Eigenschaften bewährt:
 
 - Sie sind so klein wie möglich, aber so groß wie nötig, um ein Konzept schnell erfassbar zu vermitteln. Auch wenn alle _produktiven_ Anwendungen umfangreicher und "schmutziger" sein mögen: Es gibt immer mindestens _ein_ sauberes, einfaches Beispiel, das überdies durch Inline-Kommentare Details zur Verwendungsweise erklären kann.
 
@@ -115,7 +115,8 @@ Die How-Tos wurden ursprünglich nur von Entwicklern verwendet, wirken aber auch
 
 Bei komplizierteren Prozeduren erfolgt eine Zweiteilung. Das How-To enthält Abläufe und Regeln für Mensch _und_ Maschine. Hinweise, die nur für einen Agenten relevant sind, liegen in einer separaten KI-Skill-Datei, die auf das How-To verweist und beliebig angereichert werden kann. Der Skill für eine umfangreiche Portierung eines UIs von GWT nach Vaadin enthält z.B. den Hinweis, die Arbeit in Runden aufzuteilen, weil sonst erfahrungsgemäß das Kontextfenster überläuft und die KI auf halber Strecke beginnt, unzuverlässige Ergebnisse zu liefern.
 
-ABBILDUNG: How-To und Skill-Datei (wird nach Annahme des Artikels nachgereicht)
+.How-Tos und Skills
+image::artikel-it-spektrum-2-27-02.png[How-Tos und Skills, 500]
 
 Kontextüberläufe sind auch der Grund, warum für isolierte Aufgaben kleine isolierte Dokumente besser geeignet sind als Abschnitte in einem Zentraldokument.
 
