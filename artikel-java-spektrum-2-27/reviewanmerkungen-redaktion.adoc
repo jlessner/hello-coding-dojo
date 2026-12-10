@@ -34,9 +34,9 @@ Man kann die Gedankten und Argumente logisch nachvollziehen.
 
 === Zu verbessern
 
-* *Unzureichende wissenschaftliche Fundierung.*
-Es ist zwar keine wissenschaftliche Abhandlung erforderlich, aber die eigene Vorgehensweise und einige weitreichende Aussagen über die KI und LLMs könnten besser mit Literaturreferenzen untermauert werden.
-* Die vorhandenen Quellen sind überwiegend Praxis- und Herstellerquellen; wissenschaftliche Referenzen fehlen weitgehend.
+* [.lime-background]#*Unzureichende wissenschaftliche Fundierung.*
+Es ist zwar keine wissenschaftliche Abhandlung erforderlich, aber die eigene Vorgehensweise und einige weitreichende Aussagen über die KI und LLMs könnten besser mit Literaturreferenzen untermauert werden.#
+* [.lime-background]#Die vorhandenen Quellen sind überwiegend Praxis- und Herstellerquellen; wissenschaftliche Referenzen fehlen weitgehend.#
 * *Einige Formulierungen könnten angepasst werden:*
 +
 . [.lime-background]#„anfängt rumzuspinnen“ → „beginnt unzuverlässige Ergebnisse zu liefern“#

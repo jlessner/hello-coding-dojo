@@ -60,7 +60,7 @@ Menschen klammern sich bei Richtungsentscheidungen gern an Lieblingslösungen. D
 ### Inneres Kolloquium
 Ihren Lieblingslösungen gegenüber neigen Menschen zur Alternativen-Blindheit und scheuen mitunter die Diskussion mit Kollegen. Hat mich aber ein KI-Agent auf eine Alternative aufmerksam gemacht, kann ich meinen Favoriten erstmal ihm gegenüber mit Argumenten verteidigen. Es ist egal, über wie viele Runden dieses innere Kolloquium geht und ob am Ende ein Dissens bleibt: Der Agent ist unermüdlich und hinterher nicht beleidigt. Ob ich bei meinem Favoriten bleibe oder mich überzeugen lasse - das "Warum" für meine menschlichen Kollegen und den ADR ist mit Sicherheit gut geschärft.
 
-Wichtig ist, der KI für diese Phase explizit eine kritische Haltung einzuprompten. Sie neigt sonst zur Bestätigung von Vorlieben. Das ist auch deshalb wichtig, weil Agenten später weitgehend kritiklos den vereinbarten Konzepten folgen. Sie verdrehen nicht mitten im Pair Programming die Augen und antworten auf einen Prompt:
+Wichtig ist, der KI für diese Phase explizit eine kritische Haltung einzuprompten. Sie neigt sonst zur Bestätigung von Vorlieben [SHA]. Das ist auch deshalb wichtig, weil Agenten später weitgehend kritiklos den vereinbarten Konzepten folgen. Sie verdrehen nicht mitten im Pair Programming die Augen und antworten auf einen Prompt:
 
 _"Mir rollen sich jedes Mal die Fußnägel hoch, wenn wir ..."._
 
@@ -130,7 +130,7 @@ Für alles, was nicht in den How-Tos steht, gibt es ein zentrales Architekturdok
 
 Perfekte Maschinenlesbarkeit also eher nicht. Das kann aber OK sein, wenn man die permanent benötigten Bestandteile wie die How-Tos separiert und die zentrale Doku auf die wesentlich seltener gebrauchten Aspekte beschränkt. Für die Einarbeitung neuer Team-Mitglieder ist sie beispielsweise enorm wichtig, aber das ist ein seltener Vorgang, bei dem gute Verständlichkeit für Menschen im Vordergrund steht. Erfahrene Mitglieder müssen meist nur ran, wenn ein Konzept geändert oder neu aufgenommen wird (siehe "Gegenlesen"). Wenn die KI dann für ihre Mitarbeit auch Bilder scannen muss, ist das nicht so schlimm.
 
-Ärgerlich ist die Hürde allerdings, wenn die KI auch _direkt_ an der Doku mitarbeiten soll. Die Entstehung dieses Artikels selbst liefert ein Beispiel für das Problem. Er entstand in AsciiDoc, um von der direkten Mithilfe von GitHub Copilot beim Ausformulieren einzelner Sätze zu profitieren. Er ist klein genug dafür. Aber für das Einholen von Review-Kommentaren von Kolleginnen und Kollegen wurde das Dokument nach Microsoft Word exportiert, weil nur dort Änderungsmodus und Kommentarfunktion zur Verfügung stehen. Eine Form, die für Mensch _und_ Maschine gleichermaßen taugt, fehlt. Im Tooling steckt also noch richtig Potenzial.
+Ärgerlich ist die Hürde allerdings, wenn die KI auch _direkt_ an der Doku mitarbeiten soll. Dieser Artikel selbst liefert ein Beispiel für das Problem. Er entstand in AsciiDoc, um von der direkten Mithilfe von GitHub Copilot beim Ausformulieren einzelner Sätze zu profitieren. Die Textmenge ist klein genug dafür. Aber für das Einholen von Review-Kommentaren von Kolleginnen und Kollegen wurde das Dokument nach Microsoft Word exportiert, weil nur dort Änderungsmodus und Kommentarfunktion zur Verfügung stehen. Eine Form, die für Mensch _und_ Maschine gleichermaßen taugt, fehlt. Im Tooling steckt also noch richtig Potenzial.
 
 ## Durchsetzen der Architektur
 
@@ -162,6 +162,8 @@ Zum Schluss nochmal zurück zu "Die Burg" von Ursula Poznanski, wo eine amoklauf
 [ZOU] Henry Peng Zou et al., A Call for Collaborative Intelligence: Why Human-Agent Systems Should Precede AI Autonomy, arXiv:2506.09420, 2025, https://arxiv.org/pdf/2506.09420
 
 [NNT] Nassim Nicholas Taleb, Der Schwarze Schwan, 2007
+
+[SHA] Mrinank Sharma et al., Towards Understanding Sycophancy in Language Models, arXiv:2310.13548, 2023, https://arxiv.org/pdf/2310.13548
 
 [A42] arc42, Architektur-Dokumentation, https://arc42.org/
 
