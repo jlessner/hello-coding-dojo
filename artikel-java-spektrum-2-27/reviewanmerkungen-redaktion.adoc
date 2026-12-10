@@ -1,0 +1,67 @@
+= Reviewanmerkungen der Redaktion
+:toc:
+:lang: de
+
+[.lime-background]#Grün hinterlegt# = bereits im Artikel berücksichtigt. +
++++<span style="background-color:#ffd6d6">Rot hinterlegt</span>+++ = bewusst nicht umgesetzt.
+
+== Review 1
+
+=== Zu verbessern
+
+* [.lime-background]#„Konzepte, Bewertung und Verantwortung müssen also weiter von Menschen kommen.“ – dies ist aktuell sicherlich vertretbar.
+Wie sieht es wohl in 1 Jahr aus?
+Bitte auch auf die KI-Entwicklungen eingehen.
+Viele Herausforderungen werden gelöst werden.#
+
+== Review 2
+
+Der Artikel behandelt ein sehr aktuelles und für die Zielgruppe des IT Spektrum relevantes Thema und überzeugt insbesondere durch seine praxisnahen Erfahrungen.
+Besonders hervorzuheben ist der Ansatz, KI-gestützte Architekturarbeit auf den drei Säulen Konzeption, Dokumentation und Durchsetzung aufzubauen.
+Verbesserungspotenzial besteht vor allem bei der wissenschaftlichen Fundierung, der Präzisierung einiger fachlicher Aussagen und der deutlicheren Herausarbeitung des eigenen Innovationsbeitrags.
+
+=== Stärken
+
+* Der Artikel lässt sich gut lesen.
+Die Autoren verwenden eine angenehm direkte Sprache und verzichten auf unnötig akademische Formulierungen.
+* Begriffe wie „betrunkene Genies“, „inneres Kolloquium“ oder „Sumpfgebiet“ sind gute Metaphern und bleiben im Gedächtnis.
+* Kapitelüberschriften sind verständlich.
+* Die humorvolle und teilweise provokante Sprache macht den Artikel lesenswert.
+* Gute Verbindung zwischen technischen und organisatorischen Aspekten.
+* Es gibt eine klare Kernaussage: KI unterstützt die Architekturarbeit, ersetzt aber nicht die menschliche Verantwortung.
+* Die Strukturierung des Artikels gefällt mir gut und es ist ein roter Faden zu erkennen.
+Man kann die Gedankten und Argumente logisch nachvollziehen.
+
+=== Zu verbessern
+
+* *Unzureichende wissenschaftliche Fundierung.*
+Es ist zwar keine wissenschaftliche Abhandlung erforderlich, aber die eigene Vorgehensweise und einige weitreichende Aussagen über die KI und LLMs könnten besser mit Literaturreferenzen untermauert werden.
+* Die vorhandenen Quellen sind überwiegend Praxis- und Herstellerquellen; wissenschaftliche Referenzen fehlen weitgehend.
+* *Einige Formulierungen könnten angepasst werden:*
++
+. [.lime-background]#„anfängt rumzuspinnen“ → „beginnt unzuverlässige Ergebnisse zu liefern“#
+. [.lime-background]#„Zu-Ende-Formulieren“ → „Ausformulieren“#
+. [.lime-background]#„konzentieren“ → „konzentrieren“ (Rechtschreibfehler im Abschnitt _Durchsetzen der Architektur_)#
+. +++<span style="background-color:#ffd6d6">„nicht-trivialen Codes“ → „komplexen Codes“</span>+++
+* *Die Abbildung auf Seite 6 muss noch ergänzt werden.*
+* *Es gibt mehrere überzogene oder zu allgemein formulierte Aussagen, die präzisiert werden sollten:*
++
+. [.lime-background]#„Ein LLM ist eine ultrahochentwickelte Pattern-Matching-Maschine“#
++
+Das ist sehr vereinfacht dargestellt.
+Die Fähigkeiten von LLM beschränken sich nicht auf das Wiedererkennen und Wiederholen vorhandener Muster.
+Sie können auch neue Kombinationen von Konzepten erzeugen.
+. [.lime-background]#„KI hat hingegen keine ‚Lieblinge‘ und macht daher neutralere Vorschläge.“#
++
+Eine KI besitzt zwar keine persönlichen Präferenzen im menschlichen Sinne, aber daraus folgt nicht automatisch Neutralität.
+LLMs können systematische Verzerrungen aus Trainingsdaten, Promptformulierungen und Modellverhalten aufweisen.
+. [.lime-background]#Auch die Formulierung der Aussage, dass KI-Agenten eine aktuelle und maschinenzugängliche Dokumentation benötigen, ist etwas zu absolut.#
++
+Architekturwissen kann auch aus anderen Quellen gewonnen werden: Quellcode, Tests, Konfigurationsdateien, Build-Skripten, Schnittstellendefinitionen, Architekturmodellen, etc.
+* *Der eigentliche innovative Beitrag wird nicht deutlich genug dargestellt.*
+Viele Einzelkonzepte sind bereits bekannt.
+Der eigentliche Mehrwert liegt vor allem in der Kombination, die deutlicher herausgearbeitet werden sollte.
+Daher könnte das Drei-Säulen-Modell als Kern oder zentrales Modell des Artikels dargestellt werden.
+* *Die Richtlinie verlange einige Keywords.*
+Diese fehlen in dem Artikel.
+Ich würde vorschlagen, einige zu ergänzen, wie z.B. Softwarearchitektur, KI-Agenten, Large Language Models, AI-assisted Software Engineering.

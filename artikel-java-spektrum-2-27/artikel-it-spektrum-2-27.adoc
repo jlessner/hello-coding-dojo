@@ -11,21 +11,23 @@ Nevio: _"Was ist das für ein Konzept? Was soll das??"_ +
 Jannik: _"Wieso Konzept? Das ist KI."_ +
 Aus "Die Burg", Hörbuchfassung, Ursula Poznanski, 2024
 
-Dieser kleine Dialog könnte passender nicht beschreiben, was derzeit die Diskussion über die Rolle von Künstlicher Intelligenz (KI) in der Softwareentwicklung und der Software-Architektur prägt. Er beschreibt auch eine Erkenntnis, die sich trotz der rasanten Evolution von KI-Agenten im Kern nicht ändert: Ein LLM ist eine ultrahochentwickelte Pattern-Matching-Maschine, die hervorragend darin ist, Muster und Konzepte zu erkennen und ihnen zu folgen. Das *Erfinden* von Konzepten liegt aber nicht in ihrer Kernkompetenz. Überlässt man ihr diese Aufgabe, ist das quasi eine Einladung zum "Halluzinieren", und die Trefferquote für projektgeeignete Ergebnisse hängt stark vom Zufall ab. Zufall ist aber ein bisschen dünn für architektonische Konzepte, die auch KI-unterstützt nach hinten raus teuer zu ändern sind.
+Dieser kleine Dialog könnte passender nicht beschreiben, was derzeit die Diskussion über die Rolle von Künstlicher Intelligenz (KI) in der Softwareentwicklung und der Software-Architektur prägt. Er beschreibt auch eine Erkenntnis, die sich trotz der rasanten Evolution von KI-Agenten im Kern nicht ändert: Ein LLM ist nach wie vor eine ultrahochentwickelte Pattern-Matching-Maschine, die hervorragend darin ist, Muster und Konzepte zu erkennen, ihnen zu folgen und sie dabei auch neu zu kombinieren. Das *Erfinden* von Konzepten liegt aber nicht in ihrer Kernkompetenz. Überlässt man ihr diese Aufgabe, ist das quasi eine Einladung zum "Halluzinieren", und die Trefferquote für projektgeeignete Ergebnisse hängt stark vom Zufall ab. Zufall ist aber ein bisschen dünn für architektonische Konzepte, die auch KI-unterstützt nach hinten raus teuer zu ändern sind.
 
 Mit "Architekturarbeit" sind in diesem Artikel die Aspekte gemeint, bei denen das Team selbst Hand anlegt. Für den Bau eines neuen Teilsystems gibt die Makroebene beispielsweise vor, dass die Kommunikation mit anderen Systemen asynchron über JMS läuft und die Daten in einem alten DB2-Schätzchen liegen, weil nur dafür Lizenzen und ausgebildete Admins verfügbar sind. Zwischen diesen Vorgaben und konkretem Anwendungscode klafft aber noch eine breite Lücke an Entscheidungen, die das Team selbst treffen muss, damit der Code hinterher elegant, wartbar und erweiterbar ist. Hier gibt es kein allgemeingültig "richtig" oder "falsch", nichts in Stein gemeißeltes und viel subjektiven Team-Spirit.
 
 Wenn das Teilsystem z.B. eine Absicherung gegen konkurrierende Zugriffe braucht: macht man das dann mit Optimistic Locking und Basisklassen für alle zukünftigen Entitäten und Repositories? Sind später Ausnahmen absehbar? Passt das zu den nicht-funktionalen _fachlichen_ Anforderungen? Das Team muss recherchieren, Erfahrung einbringen, diskutieren, im Mob-Programming ausprobieren und Beschlüsse fassen. Das klingt nach Vorgängen, die KI nicht leisten, nur unterstützen kann.
 
-Die im Folgenden geschilderten Erfahrungen stammen übrigens aus Systemen der Bilanzanalyse mit einigen Hunderttausend Zeilen nicht-trivialen Codes, betreut von typischen 2-Pizza-Teams. Vibe-Coding mit nur ungefähr vorhersagbaren Ergebnissen ist hier fehl am Platze.
+Die im Folgenden geschilderten Erfahrungen stammen übrigens aus Systemen der Bilanzanalyse mit einigen Hunderttausend Zeilen nicht-trivialen Codes, betreut von typischen 2-Pizza-Teams. Aspekte wie z.B. skalierbare Massenverarbeitung, Single-Sign-On, diverse Schnittstellen und Event-getriebene Neartime-Aktualisierung statistischer Spiegeldatenbanken prägen die Architektur, die folglich ebenfalls nicht trivial ist. Vibe-Coding mit nur ungefähr vorhersagbaren Ergebnissen ist hier fehl am Platze.
 
 ## Architektur _von_ der KI?
 Können wir nicht einfach ein Team von KI-Agenten auf die Architektur ansetzen und das lästige Menschenteam aus der Verantwortung nehmen?
 
-Eher nicht. Zu viele Faktoren gehen in die Konzeption ein, und großteils sind sie _unausgesprochen_ und damit einem Agenten kaum vermittelbar. Der _allgemeine_ Wissensschatz einer KI über alle je dagewesenen Architektur- und Designpatterns ist riesig. Den sollte man tunlichst auch nutzen! Das _projektspezifische_ Wissen ist aber zunächst gleich 0, und für dessen Vermittlung steht nur das Kontextfenster zur Verfügung, also das, was die KI gleichzeitig "sehen" kann. Das ist winzig im Vergleich zu dem, was menschliche Entwickler einbringen: Jahre an Erfahrungshistorie, jahrzehntelange Sozialisierung und viel "Zwischen-den-Zeilen-Wissen" passen nicht ansatzweise in die aktuell üblichen 1 Million Kontexttokens. Fehlen solche Informationen bei Menschen (Projekt unbekannt, keine Berufserfahrung, andere Arbeitskultur), kommen häufig unbrauchbare Konzepte aus dem Elfenbeinturm heraus. Genau das ist auch von KI-entworfener Architektur zu erwarten. Da hilft es auch nicht, wenn der Entwurf 100 Mal schneller fertig ist. Eine schlechte Entscheidung bleibt schlecht, egal wie schnell sie zustande kam.
+Eher nicht. Zu viele Faktoren gehen in die Konzeption ein, und großteils sind sie _unausgesprochen_ und damit einem Agenten kaum vermittelbar. Der _allgemeine_ Wissensschatz einer KI über alle je dagewesenen Architektur- und Designpatterns ist riesig. Den sollte man tunlichst auch nutzen! Das _projektspezifische_ Wissen ist aber zunächst gleich 0, und für dessen Vermittlung steht nur das Kontextfenster zur Verfügung, also das, was die KI gleichzeitig "sehen" kann. Das ist winzig im Vergleich zu dem, was menschliche Entwickler und Analysten einbringen: Jahre an Erfahrungshistorie, jahrzehntelange Sozialisierung und viel "Zwischen-den-Zeilen-Wissen" passen nicht ansatzweise in die aktuell üblichen 1 Million Kontexttokens. Fehlen solche Informationen bei Menschen (Projekt unbekannt, keine Berufserfahrung, andere Arbeitskultur), kommen häufig unbrauchbare Konzepte aus dem Elfenbeinturm heraus. Genau das ist auch von KI-entworfener Architektur zu erwarten. Da hilft es auch nicht, wenn der Entwurf 100 Mal schneller fertig ist. Eine schlechte Entscheidung bleibt schlecht, egal wie schnell sie zustande kam.
 
 ## Architektur _mit_ der KI
-Konzepte, Bewertung und Verantwortung müssen also weiter von Menschen kommen. Eine Aussage der Art
+Was man von der rasant voranschreitenden Entwicklung von KI-Unterstützung erwarten darf, ist schwer vorhersagbar. Wo die Grenzen bei der Entscheidungsfindung mit LLMs _prinzipbedingt_ sind, etwa beim Elfenbeinproblem, sollte man vorsichtig und kritisch bleiben. Wo die Grenzen _technisch_ bedingt sind, etwa bei der Kontextgröße, kann man weiter auf Fortschritte und immer bessere Qualität hoffen, sofern keine Kostenprobleme dazwischenkommen [PLU].
+
+Konzepte, Bewertung und Verantwortung müssen also weiter von Menschen kommen [ZOU]. Eine Aussage der Art
 
 _"Keine Ahnung - hat Claude so gemacht."_
 
@@ -33,7 +35,7 @@ ist nicht akzeptabel und ein Alarmsignal für einsetzenden Kontrollverlust. Es w
 
 image::artikel-it-spektrum-2-27-01.png[Architektur mit KI, 600]
 
-Was eine _menschliche_ Architekturentscheidung häufig schlecht macht, lässt sich mithilfe von KI zum Teil gut abfangen.
+Was eine _menschliche_ Architekturentscheidung häufig schlecht macht, lässt sich mithilfe von KI an verschiedenen Stellen gut abfangen.
 
 ### Unbekannte Unbekannte
 Das meiste Wissen ist jenes, von dem wir nicht wissen, dass wir es nicht wissen (vgl. [NNT]). Solche Lücken lassen sich nicht gezielt schließen, weil sie uns gar nicht bewusst sind. Kollaborative Lernformen wie Coding Dojos helfen, sie über den Erfahrungsschatz anderer zu erkennen. Hier kann die KI ein neuer Sparringspartner sein, der aus seinem Allgemeinwissen heraus Vorschläge macht und für Inspiration sorgt.
@@ -45,7 +47,7 @@ Die Architekturdokumentation wird mit der Nutzung von KI wieder wichtiger denn j
 
 ### Lieblingslösungen
 
-Menschen klammern sich bei Richtungsentscheidungen gern an Lieblingslösungen. Das ist nicht per se schlecht, denn gute Erfahrungen zählen. Problematisch wird es, wenn die Lösung nicht optimal passt - sei es technisch oder organisatorisch bedingt. KI hat hingegen keine "Lieblinge" und macht daher neutralere Vorschläge, allerdings prinzipbedingt mit der Tendenz zu Standardlösungen. Das ist aber nicht schlimm, sondern hilft bei einer anderen Quelle menschlicher Fehlentscheidungen...
+Menschen klammern sich bei Richtungsentscheidungen gern an Lieblingslösungen. Das ist nicht per se schlecht, denn gute Erfahrungen zählen. Problematisch wird es, wenn die Lösung nicht optimal passt - sei es technisch oder organisatorisch bedingt. KI hat hingegen keine "Lieblinge" und macht daher oft neutralere Vorschläge. Frei von Verzerrungen durch Trainingsdaten und Promptformulierung ist sie zwar nicht, und prinzipbedingt tendiert sie zu Standardlösungen. Das ist aber nicht schlimm, sondern hilft bei einer anderen Quelle menschlicher Fehlentscheidungen...
 
 ### Inneres Kolloquium
 Ihren Lieblingslösungen gegenüber neigen Menschen zur Alternativen-Blindheit und scheuen mitunter die Diskussion mit Kollegen. Hat mich aber ein KI-Agent auf eine Alternative aufmerksam gemacht, kann ich meinen Favoriten erstmal ihm gegenüber mit Argumenten verteidigen. Es ist egal, über wie viele Runden dieses innere Kolloquium geht und ob am Ende ein Dissens bleibt: Der Agent ist unermüdlich und hinterher nicht beleidigt. Ob ich bei meinem Favoriten bleibe oder mich überzeugen lasse - das "Warum" für meine menschlichen Kollegen und den ADR ist mit Sicherheit gut geschärft.
@@ -83,13 +85,11 @@ Das Open-Source-Spezifikationswerkzeug Specman [SMN] zeigt, wie es künftig alte
 
 ### Code als Doku
 
-Genau wie bei menschlichen Entwicklern vermitteln nicht immer Dokumente allein ein Konzept. Oft sagen kleine Codebeispiele mehr als tausend Worte, und eine Pattern-Matching-Maschine kann damit erst recht viel anfangen.
+Genau wie bei menschlichen Entwicklern vermitteln nicht immer Dokumente allein ein Konzept. Oft sagt Code mehr als tausend Worte, und die sog. _Next-Token-Prediction_ von LLMs kann damit erst recht viel anfangen. Agenten können Architekturwissen aus Bestandscode, Tests, Konfiguration und Build-Skripten ableiten, also das _Wie_, während die Dokumentation das _Warum_ liefert. Allerdings orientieren sie sich dabei bereitwillig auch an schlechten Vorbildern im Bestand, die es sukzessive auszumerzen gilt (siehe dazu das Kapitel "Durchsetzen der Architektur"). Als Gegengewicht haben sich zusätzlich isolierte "Referenzimplementierungen" mit zwei Eigenschaften bewährt:
 
-Empfehlenswert sind isolierte "Referenzimplementierungen" mit zwei Eigenschaften:
+- Sie sind so klein wie möglich, aber so groß wie nötig, um ein Konzept schnell erfassbar zu vermitteln. Auch wenn alle _produktiven_ Anwendungen umfangreicher und "schmutziger" sein mögen: Es gibt immer mindestens _ein_ sauberes, einfaches Beispiel, das überdies durch Inline-Kommentare Details zur Verwendungsweise erklären kann.
 
-- Sie sind so klein wie möglich, aber so groß wie nötig, um das Konzept schnell erfassbar zu vermitteln. Spätere _produktive_ Anwendungen dürfen umfangreicher und "schmutziger" sein - es gibt aber immer mindestens _ein_ sauberes, einfaches Beispiel.
-
-- Sie liegen in einem echten Code-Repository, z.B. in separaten Packages oder Sourcefoldern neben dem Produktivcode. Kompiliert eine Referenz nicht mehr oder werden ihre Tests rot, fällt das sofort auf. Sie teilen sich mit dem Produktivcode Frameworks, Basisklassen, Qualitätsmetriken usw., sodass beide nicht schleichend auseinanderlaufen.
+- Sie liegen in einem echten Code-Repository, z.B. in separaten Packages oder Sourcefoldern neben dem Produktivcode. Kompiliert eine Referenz nicht mehr oder werden ihre Tests rot, fällt das sofort auf. Sie teilen sich Frameworks, Basisklassen, Qualitätsmetriken usw. mit dem Produktivcode, sodass beide nicht schleichend auseinanderlaufen.
 
 Das hilft auch, wenn Konzepte geändert werden müssen. Das probiert man dann nämlich erstmal nur an der Referenzimplementierung aus. Aus der Abwandlung kann ein KI-Agent anschließend mit etwas Hilfestellung die Abbildungsregeln vom alten auf das neue Konzept ableiten und die nervige mechanische Migration des Produktivcodes übernehmen. Die Grenze für die alte Regel, dass Architektur der schwer zu ändernde Teil einer Software ist, verschiebt sich also ein Stück. Zu viel Mühsal taugt seltener als Ausrede für das Festhalten an veralteten Konzepten.
 
@@ -105,7 +105,7 @@ Schon lange vor KI-Agenten haben die Projekte, aus denen die hier beschriebenen 
 
 Die How-Tos wurden ursprünglich nur von Entwicklern verwendet, wirken aber auch direkt wie ein Skill für einen KI-Agenten. Neue Tabellen lassen sich also mit dem Tabellen-How-To weitgehend automatisch anlegen.
 
-Bei komplizierteren Prozeduren erfolgt eine Zweiteilung. Das How-To enthält Abläufe und Regeln für Mensch _und_ Maschine. Hinweise, die nur für einen Agenten relevant sind, liegen in einer separaten KI-Skill-Datei, die auf das How-To verweist und beliebig angereichert werden kann. Der Skill für eine umfangreiche Portierung eines UIs von GWT nach Vaadin enthält z.B. den Hinweis, die Arbeit in Runden aufzuteilen, weil sonst erfahrungsgemäß das Kontextfenster überläuft und die KI auf halber Strecke anfängt rumzuspinnen.
+Bei komplizierteren Prozeduren erfolgt eine Zweiteilung. Das How-To enthält Abläufe und Regeln für Mensch _und_ Maschine. Hinweise, die nur für einen Agenten relevant sind, liegen in einer separaten KI-Skill-Datei, die auf das How-To verweist und beliebig angereichert werden kann. Der Skill für eine umfangreiche Portierung eines UIs von GWT nach Vaadin enthält z.B. den Hinweis, die Arbeit in Runden aufzuteilen, weil sonst erfahrungsgemäß das Kontextfenster überläuft und die KI auf halber Strecke beginnt, unzuverlässige Ergebnisse zu liefern.
 
 ABBILDUNG: How-To und Skill-Datei (wird nach Annahme des Artikels nachgereicht)
 
@@ -122,13 +122,13 @@ Für alles, was nicht in den How-Tos steht, gibt es ein zentrales Architekturdok
 
 Perfekte Maschinenlesbarkeit also eher nicht. Das kann aber OK sein, wenn man die permanent benötigten Bestandteile wie die How-Tos separiert und die zentrale Doku auf die wesentlich seltener gebrauchten Aspekte beschränkt. Für die Einarbeitung neuer Team-Mitglieder ist sie beispielsweise enorm wichtig, aber das ist ein seltener Vorgang, bei dem gute Verständlichkeit für Menschen im Vordergrund steht. Erfahrene Mitglieder müssen meist nur ran, wenn ein Konzept geändert oder neu aufgenommen wird (siehe "Gegenlesen"). Wenn die KI dann für ihre Mitarbeit auch Bilder scannen muss, ist das nicht so schlimm.
 
-Ärgerlich ist die Hürde allerdings, wenn die KI auch _direkt_ an der Doku mitarbeiten soll. Die Entstehung dieses Artikels selbst liefert ein Beispiel für das Problem. Er entstand in AsciiDoc, um von der direkten Mithilfe von GitHub Copilot beim Zu-Ende-Formulieren einzelner Sätze zu profitieren. Er ist klein genug dafür. Aber für das Einholen von Review-Kommentaren von Kolleginnen und Kollegen wurde das Dokument nach Microsoft Word exportiert, weil nur dort Änderungsmodus und Kommentarfunktion zur Verfügung stehen. Eine Form, die für Mensch _und_ Maschine gleichermaßen taugt, fehlt. Im Tooling steckt also noch richtig Potenzial.
+Ärgerlich ist die Hürde allerdings, wenn die KI auch _direkt_ an der Doku mitarbeiten soll. Die Entstehung dieses Artikels selbst liefert ein Beispiel für das Problem. Er entstand in AsciiDoc, um von der direkten Mithilfe von GitHub Copilot beim Ausformulieren einzelner Sätze zu profitieren. Er ist klein genug dafür. Aber für das Einholen von Review-Kommentaren von Kolleginnen und Kollegen wurde das Dokument nach Microsoft Word exportiert, weil nur dort Änderungsmodus und Kommentarfunktion zur Verfügung stehen. Eine Form, die für Mensch _und_ Maschine gleichermaßen taugt, fehlt. Im Tooling steckt also noch richtig Potenzial.
 
 ## Durchsetzen der Architektur
 
 Saubere Konzepte, sauber dokumentiert, also alles gut?
 
-Es ist in der Tat beeindruckend, welche Produktivitätsgewinne sich auf der oben beschriebenen Grundlage in der Implementierungsarbeit realisieren lassen. Es entsteht ein ganz anderer Drive, wenn die KI einen Großteil der kanonischen Arbeit schultert, und der menschliche Entwickler sich viel besser auf die Kniffligkeiten konzentieren kann. Er wird zunehmend zum "Supervisor" und sollte einen Teil der gesparten Zeit in eine ganz neue dieser Kniffligkeiten investieren: darauf achten, dass sich das "betrunkene Genie" nicht mitten drin wie der Elefant im Porzellanladen aufführt. Mitunter kommt es nämlich schleichend oder plötzlich ohne ersichtlichen Grund zu einer Qualitätsdrift in der Arbeit der KI. Schlechte Vorbilder im Code oder zu volle Kontextfenster können z.B. dafür sorgen, dass Konzepte nur noch halbherzig Berücksichtigung finden, zumal die KI sie nicht wirklich "versteht", sondern nur nach Pattern-Matching-Prinzip befolgt.
+Es ist in der Tat beeindruckend, welche Produktivitätsgewinne sich auf der oben beschriebenen Grundlage in der Implementierungsarbeit realisieren lassen. Es entsteht ein ganz anderer Drive, wenn die KI einen Großteil der kanonischen Arbeit schultert, und der menschliche Entwickler sich viel besser auf die Kniffligkeiten konzentrieren kann. Er wird zunehmend zum "Supervisor" und sollte einen Teil der gesparten Zeit in eine ganz neue dieser Kniffligkeiten investieren: darauf achten, dass sich das "betrunkene Genie" nicht mitten drin wie der Elefant im Porzellanladen aufführt. Mitunter kommt es nämlich schleichend oder plötzlich ohne ersichtlichen Grund zu einer Qualitätsdrift in der Arbeit der KI. Schlechte Vorbilder im Code oder zu volle Kontextfenster können z.B. dafür sorgen, dass Konzepte nur noch halbherzig Berücksichtigung finden, zumal die KI sie nicht wirklich "versteht", sondern nur nach dem Prinzip der Next-Token-Prediction befolgt.
 
 Eine automatische Absicherung gegen solche Fälle sind "Leitplankentests". Sie zielen nicht auf die produktive Funktionalität ab, sondern auf die Einhaltung der eigenen Regeln des Software-Engineerings. Bei architektonischen Aspekten sind ArchUnit-Tests eine verbreitete Variante [AUT]. In die Build-Pipeline eingebettet, verhindern sie, dass regelverletzender Code überhaupt in Produktion gelangt. Außerdem können KI-Agenten sich anhand der Testergebnisse gleich selber korrigieren. Der Artikel "Leitplankentests" [JLL] gibt weitere Beispiele.
 
@@ -146,6 +146,11 @@ Zum Schluss nochmal zurück zu "Die Burg" von Ursula Poznanski, wo eine amoklauf
 
 
 ## Quellen
+
+[PLU] Taryn Plumb, KI wird günstiger – und trotzdem steigen die Kosten, https://www.computerwoche.de/article/4210978/ki-wird-gunstiger-und-trotzdem-steigen-die-kosten.html
+
+[ZOU] Henry Peng Zou et al., A Call for Collaborative Intelligence: Why Human-Agent Systems Should Precede AI Autonomy, arXiv:2506.09420, 2025, https://arxiv.org/abs/2506.09420
+
 [NNT] Nassim Nicholas Taleb, Der Schwarze Schwan, 2007
 
 [A42] arc42, Architektur-Dokumentation, https://arc42.org/
