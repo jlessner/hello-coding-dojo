@@ -22,7 +22,7 @@ Die im Folgenden geschilderten Erfahrungen stammen übrigens aus Systemen der Bi
 ## Architektur _von_ der KI?
 Können wir nicht einfach ein Team von KI-Agenten auf die Architektur ansetzen und das lästige Menschenteam aus der Verantwortung nehmen?
 
-Eher nicht. Zu viele Faktoren gehen in die Konzeption ein, und großteils sind sie _unausgesprochen_ und damit einem Agenten kaum vermittelbar. Der _allgemeine_ Wissensschatz einer KI über alle je dagewesenen Architektur- und Designpatterns ist riesig. Den sollte man tunlichst auch nutzen! Das _projektspezifische_ Wissen ist aber zunächst gleich 0, und für dessen Vermittlung steht nur das Kontextfenster zur Verfügung, also das, was die KI gleichzeitig "sehen" kann. Das ist winzig im Vergleich zu dem, was menschliche Entwickler und Analysten einbringen: Jahre an Erfahrungshistorie, jahrzehntelange Sozialisierung und viel "Zwischen-den-Zeilen-Wissen" passen nicht ansatzweise in die aktuell üblichen 1 Million Kontexttokens. Fehlen solche Informationen bei Menschen (Projekt unbekannt, keine Berufserfahrung, andere Arbeitskultur), kommen häufig unbrauchbare Konzepte aus dem Elfenbeinturm heraus. Genau das ist auch von KI-entworfener Architektur zu erwarten. Da hilft es auch nicht, wenn der Entwurf 100 Mal schneller fertig ist. Eine schlechte Entscheidung bleibt schlecht, egal wie schnell sie zustande kam.
+Eher nicht. Zu viele Faktoren gehen in die Konzeption ein, und großteils sind sie _unausgesprochen_ und damit einem Agenten kaum vermittelbar. Der _allgemeine_ Wissensschatz einer KI über alle je dagewesenen Architektur- und Designpatterns ist riesig. Den sollte man tunlichst auch nutzen! Das _projektspezifische_ Wissen ist aber zunächst gleich 0, und für dessen Vermittlung steht nur das Kontextfenster zur Verfügung, also das, was die KI gleichzeitig "sehen" kann. Das ist winzig im Vergleich zu dem, was menschliche Entwickler und Analysten einbringen: Jahre an Erfahrungshistorie, jahrzehntelange Sozialisierung und viel "Zwischen-den-Zeilen-Wissen" passen nicht ansatzweise in die aktuell üblichen 1 Million Kontexttokens. Fehlen solche Informationen bei Menschen (Projekt unbekannt, keine Berufserfahrung, andere Arbeitskultur), kommen häufig unbrauchbare Konzepte aus dem Elfenbeinturm heraus. Genau das ist auch von KI-entworfener Architektur zu erwarten [BEC]. Da hilft es auch nicht, wenn der Entwurf 100 Mal schneller fertig ist. Eine schlechte Entscheidung bleibt schlecht, egal wie schnell sie zustande kam.
 
 ## Architektur _mit_ der KI
 Was man von der rasant voranschreitenden Entwicklung der KI-Unterstützung erwarten darf, ist schwer vorhersagbar. Wo die Grenzen bei der Entscheidungsfindung mit LLMs _prinzipbedingt_ sind, etwa beim Elfenbeinproblem, sollte man vorsichtig und kritisch bleiben. Wo die Grenzen _technisch_ bedingt sind, etwa bei der Kontextgröße, kann man weiter auf Fortschritte und immer bessere Qualität hoffen, sofern keine Kostenprobleme dazwischenkommen [PLU].
@@ -136,7 +136,7 @@ Perfekte Maschinenlesbarkeit also eher nicht. Das kann aber OK sein, wenn man di
 
 Saubere Konzepte, sauber dokumentiert, also alles gut?
 
-Es ist in der Tat beeindruckend, welche Produktivitätsgewinne sich auf der oben beschriebenen Grundlage in der Implementierungsarbeit realisieren lassen. Es entsteht ein ganz anderer Drive, wenn die KI einen Großteil der kanonischen Arbeit schultert, und der menschliche Entwickler sich viel besser auf die Kniffligkeiten konzentrieren kann. Er wird zunehmend zum "Supervisor" und sollte einen Teil der gesparten Zeit in eine weitere Säule der Architekturarbeit investieren: in die Durchsetzung der Konzepte. Es gilt, ein Auge darauf zu haben, dass sich das "betrunkene Genie" nicht mitten drin wie der Elefant im Porzellanladen aufführt. Mitunter kommt es nämlich schleichend oder plötzlich ohne ersichtlichen Grund zu einer Qualitätsdrift in der Arbeit der KI. Schlechte Vorbilder im Code oder zu volle Kontextfenster können z.B. dafür sorgen, dass Konzepte nur noch halbherzig Berücksichtigung finden, zumal die KI sie nicht wirklich "versteht", sondern nur nach dem Prinzip der Next-Token-Prediction befolgt.
+Es ist in der Tat beeindruckend, welche Produktivitätsgewinne sich auf der oben beschriebenen Grundlage in der Implementierungsarbeit realisieren lassen. Es entsteht ein ganz anderer Drive, wenn die KI einen Großteil der kanonischen Arbeit schultert, und der menschliche Entwickler sich viel besser auf die Kniffligkeiten konzentrieren kann. Er wird zunehmend zum "Supervisor" und sollte einen Teil der gesparten Zeit in eine weitere Säule der Architekturarbeit investieren: in die Durchsetzung der Konzepte. Es gilt, ein Auge darauf zu haben, dass sich das "betrunkene Genie" nicht mitten drin wie der Elefant im Porzellanladen aufführt. Mitunter kommt es nämlich schleichend oder plötzlich ohne ersichtlichen Grund zu einer Qualitätsdrift in der Arbeit der KI. Schlechte Vorbilder im Code oder zu volle Kontextfenster können z.B. dafür sorgen, dass Konzepte nur noch halbherzig Berücksichtigung finden, zumal die KI sie nicht wirklich "versteht", sondern nur nach dem Prinzip der Next-Token-Prediction befolgt [LIU].
 
 Eine automatische Absicherung gegen solche Fälle sind "Leitplankentests". Sie zielen nicht auf die produktive Funktionalität ab, sondern auf die Einhaltung der eigenen Regeln des Software-Engineerings. Bei architektonischen Aspekten sind ArchUnit-Tests eine verbreitete Variante [AUT]. In die Build-Pipeline eingebettet, verhindern sie, dass regelverletzender Code überhaupt in Produktion gelangt. Außerdem können KI-Agenten sich anhand der Testergebnisse gleich selber korrigieren. Der Artikel "Leitplankentests" [JLL] gibt weitere Beispiele.
 
@@ -155,9 +155,11 @@ Zum Schluss nochmal zurück zu "Die Burg" von Ursula Poznanski, wo eine amoklauf
 
 ## Quellen
 
+[BEC] Joel Becker et al., Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity, arXiv:2507.09089, 2025, https://arxiv.org/pdf/2507.09089
+
 [PLU] Taryn Plumb, KI wird günstiger – und trotzdem steigen die Kosten, https://www.computerwoche.de/article/4210978/ki-wird-gunstiger-und-trotzdem-steigen-die-kosten.html
 
-[ZOU] Henry Peng Zou et al., A Call for Collaborative Intelligence: Why Human-Agent Systems Should Precede AI Autonomy, arXiv:2506.09420, 2025, https://arxiv.org/abs/2506.09420
+[ZOU] Henry Peng Zou et al., A Call for Collaborative Intelligence: Why Human-Agent Systems Should Precede AI Autonomy, arXiv:2506.09420, 2025, https://arxiv.org/pdf/2506.09420
 
 [NNT] Nassim Nicholas Taleb, Der Schwarze Schwan, 2007
 
@@ -175,6 +177,8 @@ Zum Schluss nochmal zurück zu "Die Burg" von Ursula Poznanski, wo eine amoklauf
 [OSP] OpenSpec Website, https://github.com/Fission-AI/OpenSpec
 
 [SMN] Specman Website, https://specman.de
+
+[LIU] Nelson F. Liu et al., Lost in the Middle: How Language Models Use Long Contexts, arXiv:2307.03172, 2023, https://arxiv.org/pdf/2307.03172
 
 [JLL] Jan Leßner, Leitplankentests, iX-Sonderausgabe, https://www.heise.de/select/ix/2026/13/2605412445056705998
 
