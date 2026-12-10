@@ -25,16 +25,24 @@ Können wir nicht einfach ein Team von KI-Agenten auf die Architektur ansetzen u
 Eher nicht. Zu viele Faktoren gehen in die Konzeption ein, und großteils sind sie _unausgesprochen_ und damit einem Agenten kaum vermittelbar. Der _allgemeine_ Wissensschatz einer KI über alle je dagewesenen Architektur- und Designpatterns ist riesig. Den sollte man tunlichst auch nutzen! Das _projektspezifische_ Wissen ist aber zunächst gleich 0, und für dessen Vermittlung steht nur das Kontextfenster zur Verfügung, also das, was die KI gleichzeitig "sehen" kann. Das ist winzig im Vergleich zu dem, was menschliche Entwickler und Analysten einbringen: Jahre an Erfahrungshistorie, jahrzehntelange Sozialisierung und viel "Zwischen-den-Zeilen-Wissen" passen nicht ansatzweise in die aktuell üblichen 1 Million Kontexttokens. Fehlen solche Informationen bei Menschen (Projekt unbekannt, keine Berufserfahrung, andere Arbeitskultur), kommen häufig unbrauchbare Konzepte aus dem Elfenbeinturm heraus. Genau das ist auch von KI-entworfener Architektur zu erwarten. Da hilft es auch nicht, wenn der Entwurf 100 Mal schneller fertig ist. Eine schlechte Entscheidung bleibt schlecht, egal wie schnell sie zustande kam.
 
 ## Architektur _mit_ der KI
-Was man von der rasant voranschreitenden Entwicklung von KI-Unterstützung erwarten darf, ist schwer vorhersagbar. Wo die Grenzen bei der Entscheidungsfindung mit LLMs _prinzipbedingt_ sind, etwa beim Elfenbeinproblem, sollte man vorsichtig und kritisch bleiben. Wo die Grenzen _technisch_ bedingt sind, etwa bei der Kontextgröße, kann man weiter auf Fortschritte und immer bessere Qualität hoffen, sofern keine Kostenprobleme dazwischenkommen [PLU].
+Was man von der rasant voranschreitenden Entwicklung der KI-Unterstützung erwarten darf, ist schwer vorhersagbar. Wo die Grenzen bei der Entscheidungsfindung mit LLMs _prinzipbedingt_ sind, etwa beim Elfenbeinproblem, sollte man vorsichtig und kritisch bleiben. Wo die Grenzen _technisch_ bedingt sind, etwa bei der Kontextgröße, kann man weiter auf Fortschritte und immer bessere Qualität hoffen, sofern keine Kostenprobleme dazwischenkommen [PLU].
 
 Konzepte, Bewertung und Verantwortung müssen also weiter von Menschen kommen [ZOU]. Eine Aussage der Art
 
 _"Keine Ahnung - hat Claude so gemacht."_
 
-ist nicht akzeptabel und ein Alarmsignal für einsetzenden Kontrollverlust. Es wäre aber eine Schande, das enorme Allgemeinwissen der KI zu Programmiersprachen, Paradigmen und Designpatterns nicht in allen Phasen der Architekturarbeit zu nutzen: von der Konzeption über die Dokumentation bis zur Durchsetzung.
+ist nicht akzeptabel und ein Alarmsignal für einsetzenden Kontrollverlust. Es wäre aber eine Schande, das enorme Allgemeinwissen der KI über Programmiersprachen, Paradigmen und Designpatterns nicht in allen Arbeitsphasen zu nutzen: von der Konzeption über die Dokumentation bis zur Durchsetzung.
 
+.Die drei Säulen der KI-gestützten Architekturarbeit
 image::artikel-it-spektrum-2-27-01.png[Architektur mit KI, 600]
 
+Die KI hilft enorm dabei, diese drei Säulen der Architekturarbeit stabil zu errichten. Sie ist darauf auch noch stärker angewiesen als Menschen, und sie ist außerdem ein guter Aufpasser, dass die Säulen dauerhaft eine schlüssige Kombination bilden. Statt eines leider oft beobachteten schleichenden Verfalls (klassisch: eine Doku, die längst nicht mehr zur Implementierung passt) lässt sich nun eine wechselseitig verstärkende Wirkung erzielen. Mal eben eine Kleinigkeit im Code aufgeräumt, und schon meldet ein Agent:
+
+_"Hey, das steht in der Doku anders. Soll ich es anpassen?"_
+
+Dabei war dem menschlichen Entwickler womöglich gar nicht bewusst, dass der betreffende Aspekt dokumentiert ist. Das schafft Sicherheit und ein gutes Gefühl.
+
+## Architekturkonzeption
 Was eine _menschliche_ Architekturentscheidung häufig schlecht macht, lässt sich mithilfe von KI an verschiedenen Stellen gut abfangen.
 
 ### Unbekannte Unbekannte
@@ -77,7 +85,7 @@ der liegt gar nicht so falsch. Klassische Werte eines stringenten Software-Engin
 [quote]
 Wenn du schlechte Prinzipien hast und KI anwendest, wirst du schneller schlechter; wenn du gute Prinzipien hast, wirst du schneller besser, weil KI den vorhandenen Kurs einfach beschleunigt.
 
-Was sich ändert, ist das Tooling, um die neue Kollegin KI mit ins Boot zu holen. Dass Architekturdokumentation maschinenzugänglich, aber trotzdem menschentauglich sein muss, ist aktuell eine noch wenig beachtete Herausforderung.
+Was sich ändert, ist das Tooling, um die neue Kollegin KI mit ins Boot zu holen. Damit die Architekturdokumentation zu einer festen Säule für alle Beteiligten wird, muss sie zukünftig maschinenzugänglich, aber trotzdem menschentauglich sein. Das ist aktuell eine noch wenig beachtete Herausforderung.
 
 Die textuellen Teile solcher Dokumentationen entstanden traditionell mit WYSIWYG-Textprozessoren wie Microsoft Word, die für KI schlecht lesbar sind. Das Pendel schlägt deshalb gerade voll in die andere Richtung aus: Im Umfeld von Spec-driven Development sprießen Tools wie spec-kit [SKT] und OpenSpec [OSP] aus dem Boden, die auf Markdown setzen. Hier wird alles der Maschinenzugänglichkeit untergeordnet, und nun sind Lesbarkeit und Wartbarkeit durch den Menschen mangelhaft.
 
@@ -128,7 +136,7 @@ Perfekte Maschinenlesbarkeit also eher nicht. Das kann aber OK sein, wenn man di
 
 Saubere Konzepte, sauber dokumentiert, also alles gut?
 
-Es ist in der Tat beeindruckend, welche Produktivitätsgewinne sich auf der oben beschriebenen Grundlage in der Implementierungsarbeit realisieren lassen. Es entsteht ein ganz anderer Drive, wenn die KI einen Großteil der kanonischen Arbeit schultert, und der menschliche Entwickler sich viel besser auf die Kniffligkeiten konzentrieren kann. Er wird zunehmend zum "Supervisor" und sollte einen Teil der gesparten Zeit in eine ganz neue dieser Kniffligkeiten investieren: darauf achten, dass sich das "betrunkene Genie" nicht mitten drin wie der Elefant im Porzellanladen aufführt. Mitunter kommt es nämlich schleichend oder plötzlich ohne ersichtlichen Grund zu einer Qualitätsdrift in der Arbeit der KI. Schlechte Vorbilder im Code oder zu volle Kontextfenster können z.B. dafür sorgen, dass Konzepte nur noch halbherzig Berücksichtigung finden, zumal die KI sie nicht wirklich "versteht", sondern nur nach dem Prinzip der Next-Token-Prediction befolgt.
+Es ist in der Tat beeindruckend, welche Produktivitätsgewinne sich auf der oben beschriebenen Grundlage in der Implementierungsarbeit realisieren lassen. Es entsteht ein ganz anderer Drive, wenn die KI einen Großteil der kanonischen Arbeit schultert, und der menschliche Entwickler sich viel besser auf die Kniffligkeiten konzentrieren kann. Er wird zunehmend zum "Supervisor" und sollte einen Teil der gesparten Zeit in eine weitere Säule der Architekturarbeit investieren: in die Durchsetzung der Konzepte. Es gilt, ein Auge darauf zu haben, dass sich das "betrunkene Genie" nicht mitten drin wie der Elefant im Porzellanladen aufführt. Mitunter kommt es nämlich schleichend oder plötzlich ohne ersichtlichen Grund zu einer Qualitätsdrift in der Arbeit der KI. Schlechte Vorbilder im Code oder zu volle Kontextfenster können z.B. dafür sorgen, dass Konzepte nur noch halbherzig Berücksichtigung finden, zumal die KI sie nicht wirklich "versteht", sondern nur nach dem Prinzip der Next-Token-Prediction befolgt.
 
 Eine automatische Absicherung gegen solche Fälle sind "Leitplankentests". Sie zielen nicht auf die produktive Funktionalität ab, sondern auf die Einhaltung der eigenen Regeln des Software-Engineerings. Bei architektonischen Aspekten sind ArchUnit-Tests eine verbreitete Variante [AUT]. In die Build-Pipeline eingebettet, verhindern sie, dass regelverletzender Code überhaupt in Produktion gelangt. Außerdem können KI-Agenten sich anhand der Testergebnisse gleich selber korrigieren. Der Artikel "Leitplankentests" [JLL] gibt weitere Beispiele.
 

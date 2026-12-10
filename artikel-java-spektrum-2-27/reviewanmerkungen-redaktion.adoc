@@ -58,10 +58,10 @@ LLMs können systematische Verzerrungen aus Trainingsdaten, Promptformulierungen
 . [.lime-background]#Auch die Formulierung der Aussage, dass KI-Agenten eine aktuelle und maschinenzugängliche Dokumentation benötigen, ist etwas zu absolut.#
 +
 Architekturwissen kann auch aus anderen Quellen gewonnen werden: Quellcode, Tests, Konfigurationsdateien, Build-Skripten, Schnittstellendefinitionen, Architekturmodellen, etc.
-* *Der eigentliche innovative Beitrag wird nicht deutlich genug dargestellt.*
+* [.lime-background]#*Der eigentliche innovative Beitrag wird nicht deutlich genug dargestellt.*
 Viele Einzelkonzepte sind bereits bekannt.
 Der eigentliche Mehrwert liegt vor allem in der Kombination, die deutlicher herausgearbeitet werden sollte.
-Daher könnte das Drei-Säulen-Modell als Kern oder zentrales Modell des Artikels dargestellt werden.
+Daher könnte das Drei-Säulen-Modell als Kern oder zentrales Modell des Artikels dargestellt werden.#
 * *Die Richtlinie verlange einige Keywords.*
 Diese fehlen in dem Artikel.
 Ich würde vorschlagen, einige zu ergänzen, wie z.B. Softwarearchitektur, KI-Agenten, Large Language Models, AI-assisted Software Engineering.
