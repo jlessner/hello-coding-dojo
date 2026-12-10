@@ -36,7 +36,7 @@ ist nicht akzeptabel und ein Alarmsignal für einsetzenden Kontrollverlust. Es w
 .Die drei Säulen der KI-gestützten Architekturarbeit
 image::artikel-it-spektrum-2-27-01.png[Architektur mit KI, 500]
 
-Die KI hilft enorm dabei, diese drei Säulen der Architekturarbeit stabil zu errichten. Sie ist darauf auch noch stärker angewiesen als Menschen, und sie ist außerdem ein guter Aufpasser, dass die Säulen dauerhaft eine schlüssige Kombination bilden. Statt eines leider oft beobachteten schleichenden Verfalls (klassisch: eine Doku, die längst nicht mehr zur Implementierung passt) lässt sich nun eine wechselseitig verstärkende Wirkung erzielen. Mal eben eine Kleinigkeit im Code aufgeräumt, und schon meldet ein Agent:
+Die KI hilft dabei, diese drei Säulen der Architekturarbeit stabil zu errichten. Sie ist darauf auch noch stärker angewiesen als Menschen, und sie ist außerdem ein guter Aufpasser, dass die Säulen dauerhaft eine schlüssige Kombination bilden. Statt eines leider oft beobachteten allmählichen Verfalls (typisch: eine Doku, die längst nicht mehr zur Implementierung passt), lässt sich nun eine wechselseitig verstärkende Wirkung erzielen. Mal eben eine Kleinigkeit im Code aufgeräumt, und schon meldet ein Agent:
 
 _"Hey, das steht in der Doku anders. Soll ich es anpassen?"_
 
@@ -97,7 +97,7 @@ Genau wie bei menschlichen Entwicklern vermitteln nicht immer Dokumente allein e
 
 - Sie sind so klein wie möglich, aber so groß wie nötig, um ein Konzept schnell erfassbar zu vermitteln. Auch wenn alle _produktiven_ Anwendungen umfangreicher und "schmutziger" sein mögen: Es gibt immer mindestens _ein_ sauberes, einfaches Beispiel, das überdies durch Inline-Kommentare Details zur Verwendungsweise erklären kann.
 
-- Sie liegen in einem echten Code-Repository, z.B. in separaten Packages oder Sourcefoldern neben dem Produktivcode. Kompiliert eine Referenz nicht mehr oder werden ihre Tests rot, fällt das sofort auf. Sie teilen sich Frameworks, Basisklassen, Qualitätsmetriken usw. mit dem Produktivcode, sodass beide nicht schleichend auseinanderlaufen.
+- Sie liegen in einem echten Code-Repository, z.B. in separaten Packages oder Sourcefoldern neben dem Produktivcode. Kompiliert eine Referenz nicht mehr oder werden ihre Tests rot, fällt das sofort auf. Sie teilen sich Frameworks, Basisklassen, Qualitätsmetriken usw. mit dem Produktivcode, sodass beide nicht unbemerkt auseinanderlaufen.
 
 Das hilft auch, wenn Konzepte geändert werden müssen. Das probiert man dann nämlich erstmal nur an der Referenzimplementierung aus. Aus der Abwandlung kann ein KI-Agent anschließend mit etwas Hilfestellung die Abbildungsregeln vom alten auf das neue Konzept ableiten und die nervige mechanische Migration des Produktivcodes übernehmen. Die Grenze für die alte Regel, dass Architektur der schwer zu ändernde Teil einer Software ist, verschiebt sich also ein Stück. Zu viel Mühsal taugt seltener als Ausrede für das Festhalten an veralteten Konzepten.
 
@@ -129,7 +129,7 @@ Für alles, was nicht in den How-Tos steht, gibt es ein zentrales Architekturdok
 
 - Für die Abbildungen gibt es kaum bequeme Wege, sie direkt im Editor zu erstellen. Üblich ist ein breiter Kanon an Tools, z.B. UML-Tools für Diagramme, die üblicherweise als Screenshots eingebunden werden.
 
-Perfekte Maschinenlesbarkeit also eher nicht. Das kann aber OK sein, wenn man die permanent benötigten Bestandteile wie die How-Tos separiert und die zentrale Doku auf die wesentlich seltener gebrauchten Aspekte beschränkt. Für die Einarbeitung neuer Team-Mitglieder ist sie beispielsweise enorm wichtig, aber das ist ein seltener Vorgang, bei dem gute Verständlichkeit für Menschen im Vordergrund steht. Erfahrene Mitglieder müssen meist nur ran, wenn ein Konzept geändert oder neu aufgenommen wird (siehe "Gegenlesen"). Wenn die KI dann für ihre Mitarbeit auch Bilder scannen muss, ist das nicht so schlimm.
+Perfekte Maschinenlesbarkeit also eher nicht. Das kann aber OK sein, wenn man die permanent benötigten Bestandteile wie die How-Tos separiert und die zentrale Doku auf die wesentlich seltener gebrauchten Aspekte beschränkt. Für die Einarbeitung neuer Team-Mitglieder ist sie beispielsweise wichtig, aber das ist ein seltener Vorgang, bei dem gute Verständlichkeit für Menschen im Vordergrund steht. Erfahrene Mitglieder müssen meist nur ran, wenn ein Konzept geändert oder neu aufgenommen wird (siehe "Gegenlesen"). Wenn die KI dann für ihre Mitarbeit auch Bilder scannen muss, ist das nicht so schlimm.
 
 Ärgerlich ist die Hürde allerdings, wenn die KI auch _direkt_ an der Doku mitarbeiten soll. Dieser Artikel selbst liefert ein Beispiel für das Problem. Er entstand in AsciiDoc, um von der direkten Mithilfe von GitHub Copilot beim Ausformulieren einzelner Sätze zu profitieren. Die Textmenge ist klein genug dafür. Aber für das Einholen von Review-Kommentaren von Kolleginnen und Kollegen wurde das Dokument nach Microsoft Word exportiert, weil nur dort Änderungsmodus und Kommentarfunktion zur Verfügung stehen. Eine Form, die für Mensch _und_ Maschine gleichermaßen taugt, fehlt. Im Tooling steckt also noch richtig Potenzial.
 

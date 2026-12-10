@@ -43,7 +43,7 @@ Es ist zwar keine wissenschaftliche Abhandlung erforderlich, aber die eigene Vor
 . [.lime-background]#„Zu-Ende-Formulieren“ → „Ausformulieren“#
 . [.lime-background]#„konzentieren“ → „konzentrieren“ (Rechtschreibfehler im Abschnitt _Durchsetzen der Architektur_)#
 . +++<span style="background-color:#ffd6d6">„nicht-trivialen Codes“ → „komplexen Codes“</span>+++
-* *Die Abbildung auf Seite 6 muss noch ergänzt werden.*
+* [.lime-background]#*Die Abbildung auf Seite 6 muss noch ergänzt werden.*#
 * *Es gibt mehrere überzogene oder zu allgemein formulierte Aussagen, die präzisiert werden sollten:*
 +
 . [.lime-background]#„Ein LLM ist eine ultrahochentwickelte Pattern-Matching-Maschine“#
