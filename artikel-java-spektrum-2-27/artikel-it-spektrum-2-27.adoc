@@ -158,7 +158,7 @@ Zum Schluss nochmal zurück zu "Die Burg" von Ursula Poznanski, wo eine amoklauf
 
 [BEC] Joel Becker et al., Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity, arXiv:2507.09089, 2025, https://arxiv.org/pdf/2507.09089
 
-[PLU] Taryn Plumb, KI wird günstiger – und trotzdem steigen die Kosten, https://www.computerwoche.de/article/4210978/ki-wird-gunstiger-und-trotzdem-steigen-die-kosten.html
+[PLU] Taryn Plumb, KI wird günstiger – und trotzdem steigen die Kosten, Computerwoche, 18.08.2026, https://www.computerwoche.de/article/4210978/ki-wird-gunstiger-und-trotzdem-steigen-die-kosten.html
 
 [ZOU] Henry Peng Zou et al., A Call for Collaborative Intelligence: Why Human-Agent Systems Should Precede AI Autonomy, arXiv:2506.09420, 2025, https://arxiv.org/pdf/2506.09420
 
