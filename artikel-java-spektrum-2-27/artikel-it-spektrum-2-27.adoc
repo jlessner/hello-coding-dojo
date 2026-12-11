@@ -187,4 +187,4 @@ Zum Schluss nochmal zurück zu "Die Burg" von Ursula Poznanski, wo eine amoklauf
 
 [AUT] ArchUnit-Tests, https://www.archunit.org/
 
-Keywords: <Kommaseparierte Liste, 3 bis 4 Begriffe>
+Keywords: Softwarearchitektur, KI-Agenten, Large Language Models, AI-assisted Software Engineering

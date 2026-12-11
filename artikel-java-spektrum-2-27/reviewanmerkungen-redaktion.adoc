@@ -62,6 +62,6 @@ Architekturwissen kann auch aus anderen Quellen gewonnen werden: Quellcode, Test
 Viele Einzelkonzepte sind bereits bekannt.
 Der eigentliche Mehrwert liegt vor allem in der Kombination, die deutlicher herausgearbeitet werden sollte.
 Daher könnte das Drei-Säulen-Modell als Kern oder zentrales Modell des Artikels dargestellt werden.#
-* *Die Richtlinie verlange einige Keywords.*
+* [.lime-background]#*Die Richtlinie verlange einige Keywords.*
 Diese fehlen in dem Artikel.
-Ich würde vorschlagen, einige zu ergänzen, wie z.B. Softwarearchitektur, KI-Agenten, Large Language Models, AI-assisted Software Engineering.
+Ich würde vorschlagen, einige zu ergänzen, wie z.B. Softwarearchitektur, KI-Agenten, Large Language Models, AI-assisted Software Engineering.#
