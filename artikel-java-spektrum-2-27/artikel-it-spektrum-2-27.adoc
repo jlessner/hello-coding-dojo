@@ -5,6 +5,8 @@
 
 Auch bei der Architekturarbeit ist KI eine wertvolle Hilfe. Wer aber primär auf _Zeitgewinn_ schaut, der genießt vielleicht eine anfängliche Superbeschleunigung, klatscht aber umso schneller unkontrolliert gegen eine Wand aus massiver Unwartbarkeit. Mit dem primären Ziel _Qualitätsgewinn_ und dem Lenkrad in den eigenen Händen fährt es sich dagegen deutlich kontrollierter und am Ende flotter.
 
+image::artikel-it-spektrum-2-27-00.png[Aufmacherbild, 600]
+
 ## Einleitung
 
 Nevio: _"Was ist das für ein Konzept? Was soll das??"_ +
