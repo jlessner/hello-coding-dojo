@@ -188,3 +188,7 @@ Zum Schluss nochmal zurück zu "Die Burg" von Ursula Poznanski, wo eine amoklauf
 [AUT] ArchUnit-Tests, https://www.archunit.org/
 
 Keywords: Softwarearchitektur, KI-Agenten, Large Language Models, AI-assisted Software Engineering
+
+## Autoren
+
+Jan Leßner ist Software-Entwickler, Architekt und Systemanalyst bei S&N Invent. Er ist Buchautor und Java-Programmierer der ersten Stunde und engagiert sich in verschiedenen Open-Source-Frameworks. Seit über 20 Jahren ist er in Enterprise-Projekten tätig und arbeitet dort u.a. als Coach für den Aufbau eines eleganten Software-Engineerings.
