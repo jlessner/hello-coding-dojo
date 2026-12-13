@@ -196,3 +196,5 @@ Keywords: Softwarearchitektur, KI-Agenten, Large Language Models, AI-assisted So
 ## Autoren
 
 Jan Leßner ist Software-Entwickler, Architekt und Systemanalyst bei S&N Invent. Er ist Buchautor und Java-Programmierer der ersten Stunde und engagiert sich in verschiedenen Open-Source-Frameworks. Seit über 20 Jahren ist er in Enterprise-Projekten tätig und arbeitet dort u.a. als Coach für den Aufbau eines eleganten Software-Engineerings.
+
+Luca Pieprzyk ist als Software-Architekt und -Engineer bei S&N Invent tätig. Er verfügt über mehrjährige Erfahrung in Enterprise-Projekten mit Schwerpunkt auf Bilanzanalyse. Aktuell interessiert er sich besonders für Software-Struktur, Clean-Code und Architektur.
